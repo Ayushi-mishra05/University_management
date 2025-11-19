@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silicon University</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f1828;
+            color: #ddd;
+        }
+
+        /* Header */
+        header {
+            background: #121d2f;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1e3a5f;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-section img {
+            width: 50px;
+            height: 50px;
+            background: #fff;
+            border-radius: 5px;
+        }
+
+        .logo-section h1 {
+            font-size: 24px;
+            color: #fff;
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-btn {
+            padding: 10px 25px;
+            background: #0088cc;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .dropdown-btn:hover {
+            background: #006699;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: #1a2538;
+            min-width: 150px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border-radius: 6px;
+            margin-top: 5px;
+            z-index: 1;
+            border: 1px solid #2a3b55;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 12px;
+            text-decoration: none;
+            color: #ccc;
+            border-bottom: 1px solid #2a3b55;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background: #1e3a5f;
+            color: #fff;
+        }
+
+        .dropdown:hover .dropdown-content,
+        .dropdown:focus-within .dropdown-content {
+            display: block;
+        }
+
+        /* Carousel */
+        .carousel {
+            width: 90%;
+            max-width: 1200px;
+            height: 450px;
+            margin: 40px auto;
+            background: #1a2538;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #2a3b55;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #999;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dots {
+            position: absolute;
+            bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #444;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: #0088cc;
+        }
+
+        /* Content */
+        .content {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .content h2 {
+            font-size: 32px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .content p {
+            font-size: 18px;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #2a3b55;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-section">
+            <img src="./images/LOGO.png" alt="Logo">
+            <h1>Silicon University</h1>
+        </div>
+        <div class="dropdown">
+            <button class="dropdown-btn">Login</button>
+            <div class="dropdown-content">
+                <a href="student_login.html">Student</a>
+                <a href="teacher_login.html">Teacher</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="carousel">
+        <div class="slide active">
+            <img src="./images/carousel-1.jpeg" alt="Slide 1">
+        </div>
+        <div class="slide">
+            <img src="./images/carousel-2.jpeg" alt="Slide 2">
+        </div>
+        <div class="slide">
+            <img src="./images/carousel-3.jpeg" alt="Slide 3">
+        </div>
+        <div class="dots">
+            <span class="dot active" onclick="goToSlide(0)"></span>
+            <span class="dot" onclick="goToSlide(1)"></span>
+            <span class="dot" onclick="goToSlide(2)"></span>
+        </div>
+    </div>
+
+    <div class="content">
+        <h2>Welcome to Silicon University</h2>
+        <p>
+            SiliconTech is a Unit of Silicon University. Access your academic information, 
+            attendance records, results, and more through our comprehensive management system.
+        </p>
+    </div>
+
+    <footer>
+        &copy; 2024 Silicon University. All Rights Reserved.
+    </footer>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateSlides();
+        }
+
+        function updateSlides() {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentSlide);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlides();
+        }
+
+        setInterval(nextSlide, 3000);
+    </script>
+</body>
+</html>

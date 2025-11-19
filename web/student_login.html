@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - Silicon University</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a2332;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background: #2d3748;
+            padding: 50px;
+            border-radius: 15px;
+            width: 450px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .back-link {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .back-link:hover {
+            color: #0ea5e9;
+        }
+
+        .icon {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .icon::before {
+            content: "📘";
+            font-size: 50px;
+        }
+
+        h2 {
+            color: #fff;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #3d4a5c;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .form-group input::placeholder {
+            color: #6b7280;
+        }
+
+        .form-group input:focus {
+            outline: 2px solid #0ea5e9;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .btn:hover {
+            background: #0284c7;
+        }
+
+        .register-link {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #0ea5e9;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <a href="main.html" class="back-link">← Back</a>
+        
+        <h2>Student Login</h2>
+        <p class="subtitle">Welcome to Silicon University Portal</p>
+        
+        <form action="student_login.jsp" method="post">
+            <div class="form-group">
+                <label>Student ID</label>
+                <input type="text" name="studentid" placeholder="23BCSC88" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn">Login to your account</button>
+            
+            <div class="register-link">
+                Not registered? <a href="student_reg.html">Create account</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            // Get form values
+            const studentid = document.querySelector('input[name="studentid"]').value.trim();
+            const password = document.querySelector('input[name="password"]').value;
+            
+            // Validate Student ID (must not be empty and should have reasonable length)
+            if (studentid.length < 4) {
+                e.preventDefault();
+                alert('Please enter a valid Student ID');
+                return false;
+            }
+            
+            // Validate Student ID format (alphanumeric, 4-15 characters)
+            const studentIdPattern = /^[A-Za-z0-9]{4,15}$/;
+            if (!studentIdPattern.test(studentid)) {
+                e.preventDefault();
+                alert('Student ID must be 4-15 alphanumeric characters (e.g., 23BCSC88)');
+                return false;
+            }
+            
+            // Validate password (not empty and minimum 6 characters)
+            if (password.length < 6) {
+                e.preventDefault();
+                alert('Password must be at least 6 characters long');
+                return false;
+            }
+            
+            // Form will submit to JSP for database validation
+            return true;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - Silicon University</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a2332;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .register-container {
+            background: #2d3748;
+            padding: 50px;
+            border-radius: 15px;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .back-link {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .back-link:hover {
+            color: #0ea5e9;
+        }
+
+        h2 {
+            color: #fff;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        .section-title {
+            color: #0ea5e9;
+            font-size: 18px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #3d4a5c;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #3d4a5c;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .form-group input::placeholder {
+            color: #6b7280;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: 2px solid #0ea5e9;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        .btn:hover {
+            background: #0284c7;
+        }
+
+        .login-link {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #0ea5e9;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .register-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <a href="student_login.html" class="back-link">← Back</a>
+        
+        <h2>Student Registration</h2>
+        <p class="subtitle">Create your Silicon University account</p>
+        
+        <form action="student_reg.jsp" method="post">
+            
+            <!-- PERSONAL DETAILS -->
+            <h3 class="section-title">Personal Details</h3>
+            
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="fullname" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Parent's Name</label>
+                <input type="text" name="parentname" placeholder="Enter parent's name" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" placeholder="+91 XXXXXXXXXX" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="student@siliconuni.edu" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <input type="text" name="address" placeholder="Enter your address" required>
+            </div>
+
+            <!-- ACADEMIC DETAILS -->
+            <h3 class="section-title">Academic Details</h3>
+
+            <div class="form-group">
+                <label>Student ID</label>
+                <input type="text" name="studentid" placeholder="REG2024-XXXX" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Program</label>
+                    <select name="program" required>
+                        <option value="">Select Program</option>
+                        <option value="btech-cs">B.Tech in Computer Science</option>
+                        <option value="btech-ece">B.Tech in Electronics</option>
+                        <option value="btech-me">B.Tech in Mechanical</option>
+                        <option value="btech-civil">B.Tech in Civil</option>
+                        <option value="mtech">M.Tech</option>
+                        <option value="bca">BCA</option>
+                        <option value="mca">MCA</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Semester</label>
+                    <select name="semester" required>
+                        <option value="">Select Semester</option>
+                        <option value="1">1st</option>
+                        <option value="2">2nd</option>
+                        <option value="3">3rd</option>
+                        <option value="4">4th</option>
+                        <option value="5">5th</option>
+                        <option value="6">6th</option>
+                        <option value="7">7th</option>
+                        <option value="8">8th</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Batch</label>
+                    <input type="text" name="batch" placeholder="2022-2026" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Class Teacher</label>
+                    <input type="text" name="classteacher" placeholder="Dr. Teacher Name" required>
+                </div>
+            </div>
+
+            <!-- HOSTEL DETAILS -->
+            <h3 class="section-title">Hostel Details</h3>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Registered in Hostel</label>
+                    <select name="hostelregistered" required>
+                        <option value="">Select</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Hostel Number (if applicable)</label>
+                    <input type="text" name="hostelnumber" placeholder="Block A - Room 101">
+                </div>
+            </div>
+
+            <!-- ACCOUNT DETAILS -->
+            <h3 class="section-title">Account Details</h3>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" name="confirmpassword" placeholder="••••••••" required>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn">Create Account</button>
+            
+            <div class="login-link">
+                Already have an account? <a href="student_login.html">Login here</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            
+            
+            // Get form values
+            const fullname = document.querySelector('input[name="fullname"]').value.trim();
+            const parentname = document.querySelector('input[name="parentname"]').value.trim();
+            const phone = document.querySelector('input[name="phone"]').value.trim();
+            const email = document.querySelector('input[name="email"]').value.trim();
+            const address = document.querySelector('input[name="address"]').value.trim();
+            const studentid = document.querySelector('input[name="studentid"]').value.trim();
+            const program = document.querySelector('select[name="program"]').value;
+            const semester = document.querySelector('select[name="semester"]').value;
+            const batch = document.querySelector('input[name="batch"]').value.trim();
+            const classteacher = document.querySelector('input[name="classteacher"]').value.trim();
+            const hostelregistered = document.querySelector('select[name="hostelregistered"]').value;
+            const password = document.querySelector('input[name="password"]').value;
+            const confirmpassword = document.querySelector('input[name="confirmpassword"]').value;
+            
+            // Validate full name (at least 2 words)
+            if (fullname.split(' ').length < 2) {
+                alert('Please enter your full name (First and Last name)');
+                return false;
+            }
+            
+            // Validate phone number (10 digits)
+            const phonePattern = /^[\+]?[0-9]{10,15}$/;
+            if (!phonePattern.test(phone.replace(/\s/g, ''))) {
+                alert('Please enter a valid phone number (10-15 digits)');
+                return false;
+            }
+            
+            // Validate email
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                alert('Please enter a valid email address');
+                return false;
+            }
+            
+            // Validate student ID format
+            const studentIdPattern = /^[0-9]{2}[A-Z]{4,5}[0-9]{2,3}$/;
+            if (!studentIdPattern.test(studentid)) {
+                alert('Student ID must be in format like: 23BCSC88');
+                return false;
+            }
+            
+            // Validate batch format (YYYY-YYYY)
+            const batchPattern = /^\d{4}-\d{4}$/;
+            if (!batchPattern.test(batch)) {
+                alert('Batch must be in format: 2022-2026');
+                return false;
+            }
+            
+            // Validate batch years
+            const batchYears = batch.split('-');
+            const startYear = parseInt(batchYears[0]);
+            const endYear = parseInt(batchYears[1]);
+            if (endYear - startYear !== 4) {
+                alert('Batch duration must be 4 years');
+                return false;
+            }
+            
+            // Validate password length
+            if (password.length < 8) {
+                alert('Password must be at least 8 characters long');
+                return false;
+            }
+            
+            // Validate password match
+            if (password !== confirmpassword) {
+                alert('Passwords do not match!');
+                return false;
+            }
+            
+            // All validations passed
+            alert('Registration successful! Redirecting to login page...');
+            window.location.href = 'student_login.html';
+        });
+    </script>
+</body>
+</html>
