@@ -26,7 +26,7 @@
         conn = DriverManager.getConnection(
             "jdbc:mysql://localhost:3306/silicon_university",
             "root",
-            "Root@1234"
+            "0101"
         );
         
         String sql = "SELECT day_of_week, time_slot, subject, class_section, is_lunch " +

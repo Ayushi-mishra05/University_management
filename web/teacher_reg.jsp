@@ -17,7 +17,7 @@
     // DB connection details
     String url = "jdbc:mysql://localhost:3306/silicon_university";
     String user = "root";
-    String pass = "Root@1234";   // enter your MySQL password if you have
+    String pass = "0101";   // enter your MySQL password if you have
     
     Connection con = null;
     PreparedStatement ps = null;

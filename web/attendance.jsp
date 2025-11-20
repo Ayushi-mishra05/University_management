@@ -25,7 +25,7 @@
         conn = DriverManager.getConnection(
             "jdbc:mysql://localhost:3306/silicon_university",
             "root",
-            "Root@1234"
+            "0101"
         );
         
         // Join attendance with subjects table to get only current semester subjects

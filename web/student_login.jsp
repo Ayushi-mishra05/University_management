@@ -15,7 +15,7 @@
             conn = DriverManager.getConnection(
                 "jdbc:mysql://localhost:3306/silicon_university",
                 "root",
-                "Root@1234"
+                "0101"
             );
             
             String sql = "SELECT * FROM student_registration WHERE studentid = ? AND password = ?";
